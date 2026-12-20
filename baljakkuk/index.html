@@ -1367,7 +1367,7 @@ class Component extends DCLogic {
         const rw = cur ? Math.round(150 * cur.rar) : 0, runL = 270, rear0 = runL + rw * 0.75, pickPaws = [];
         if (cur) for (let x = Math.round(rear0 - 14), k = 0; x > -20; x -= 30, k++) pickPaws.push({ src: cur.paw, w: cur.pw, h: cur.ph, x, y: k % 2 ? 501 : 489, d: Math.max(0, (rear0 - x) / 140).toFixed(2) });
         const nm = cur ? cur.name : '', myNick = (s.pickDraft || '').trim();
-        return { pickChars, pickTitle: cur ? cur.name + (bat(cur.name) ? '과' : '와') + ' 함께 떠나볼까요?' : '함께 걸을 친구를 골라주세요', pickTitleTop: sel ? 70 : 190, pickNone: !sel, pickSel: !!sel, pickSub: sel ? '내 닉네임을 정하고 함께 출발해요' : '처음 한 번만 고르면 돼요',
+        return { pickChars, pickTitle: s.pickRunning ? '이제 함께 떠나볼까요?' : '함께 걸을 친구를 골라주세요', pickTitleTop: sel ? 70 : 190, pickNone: !sel, pickSel: !!sel, pickSub: s.pickRunning ? '오늘의 발자국을 남기러 가요' : sel ? '내 닉네임을 정하고 함께 출발해요' : '처음 한 번만 고르면 돼요',
           pickName: cur ? cur.name : '', pickKind: cur ? cur.kind : '', pickLine: cur ? (cur.line || '한 줄 소개가 들어갈 예정이에요') : '', pickInfo: cur ? (cur.feat || '준비 중이에요') : '', pickStats: cur ? ['걷기력', '호기심', '재미력', '여유력'].map((label, i) => ({ label, v: cur.st[i], pct: cur.st[i] * 20, color: cur.col })) : [],
           pickDraft: s.pickDraft || '', onPickName: (e) => this.setState({ pickDraft: e.target.value.slice(0, 8) }),
           pickGoTxt: nm + (bat(nm) ? '이랑' : '랑') + ' 함께 걷기',
