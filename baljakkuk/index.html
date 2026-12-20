@@ -133,7 +133,7 @@ html,body{margin:0;height:100%;background:#e9e9e6;overflow:hidden;-webkit-tap-hi
 <img src="__IMG_3399908f3852efa2e434937ccd8c0833__" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none">
 <div style="position: absolute; left: 0; right: 0; top: {{pickTitleTop}}px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; transition: top .35s ease">
 <div style="display: flex; gap: 8px; align-items: flex-end"><svg width="16" height="16" viewBox="0 0 20 20" fill="#111" aria-hidden="true"><ellipse cx="10" cy="13.5" rx="5" ry="4.2"></ellipse><circle cx="4.3" cy="7.6" r="2"></circle><circle cx="8" cy="4.4" r="2"></circle><circle cx="12" cy="4.4" r="2"></circle><circle cx="15.7" cy="7.6" r="2"></circle></svg><span style="display: block; transform: translateY(-6px)"><svg width="19" height="19" viewBox="0 0 20 20" fill="#111" aria-hidden="true"><ellipse cx="10" cy="13.5" rx="5" ry="4.2"></ellipse><circle cx="4.3" cy="7.6" r="2"></circle><circle cx="8" cy="4.4" r="2"></circle><circle cx="12" cy="4.4" r="2"></circle><circle cx="15.7" cy="7.6" r="2"></circle></svg></span></div>
-<h2 style="margin: 0; font-family: 'Gaegu', cursive; font-size: 28px; font-weight: 700; line-height: 1.1; white-space: nowrap">함께 걸을 친구를 골라주세요</h2>
+<h2 style="margin: 0; font-family: 'Gaegu', cursive; font-size: 28px; font-weight: 700; line-height: 1.1; white-space: nowrap">{{pickTitle}}</h2>
 <p style="margin: 0; font-size: 13px; color: #666">{{pickSub}}</p>
 </div>
 <sc-if value="{{pickIdle}}" hint-placeholder-val="{{ true }}">
@@ -1367,7 +1367,7 @@ class Component extends DCLogic {
         const rw = cur ? Math.round(150 * cur.rar) : 0, runL = 270, rear0 = runL + rw * 0.75, pickPaws = [];
         if (cur) for (let x = Math.round(rear0 - 14), k = 0; x > -20; x -= 30, k++) pickPaws.push({ src: cur.paw, w: cur.pw, h: cur.ph, x, y: k % 2 ? 501 : 489, d: Math.max(0, (rear0 - x) / 140).toFixed(2) });
         const nm = cur ? cur.name : '', myNick = (s.pickDraft || '').trim();
-        return { pickChars, pickTitleTop: sel ? 70 : 190, pickNone: !sel, pickSel: !!sel, pickSub: sel ? '내 닉네임을 정하고 함께 출발해요' : '처음 한 번만 고르면 돼요',
+        return { pickChars, pickTitle: cur ? cur.name + (bat(cur.name) ? '과' : '와') + ' 함께 떠나볼까요?' : '함께 걸을 친구를 골라주세요', pickTitleTop: sel ? 70 : 190, pickNone: !sel, pickSel: !!sel, pickSub: sel ? '내 닉네임을 정하고 함께 출발해요' : '처음 한 번만 고르면 돼요',
           pickName: cur ? cur.name : '', pickKind: cur ? cur.kind : '', pickLine: cur ? (cur.line || '한 줄 소개가 들어갈 예정이에요') : '', pickInfo: cur ? (cur.feat || '준비 중이에요') : '', pickStats: cur ? ['걷기력', '호기심', '재미력', '여유력'].map((label, i) => ({ label, v: cur.st[i], pct: cur.st[i] * 20, color: cur.col })) : [],
           pickDraft: s.pickDraft || '', onPickName: (e) => this.setState({ pickDraft: e.target.value.slice(0, 8) }),
           pickGoTxt: nm + (bat(nm) ? '이랑' : '랑') + ' 함께 걷기',
